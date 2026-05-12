@@ -4,20 +4,22 @@ class Program
 {
     static void Main()
     {
-        // Declaramos un arreglo de 5 calificaciones
-        int[] notas = { 85, 92, 78, 95, 61 };
+        // Dos arreglos paralelos: productos[i] y precios[i] son el mismo artículo
+        string[] productos = { "Leche", "Pan", "Huevo", "Arroz", "Frijol" };
+        double[] precios   = { 22.50,   18.00,  45.00,   32.50,   28.00  };
+        
+        Console.WriteLine("=== Lista de compras ===\n");
 
-        // Recorremos e imprimimos cada una con su posición
-        for (int i = 0; i < notas.Length; i++)
+        // Recorremos y mostramos cada producto, acumulando el total
+        double total = 0;
+        for (int i = 0; i < productos.Length; i++)
         {
-            Console.WriteLine($"Posicion [{i}]: {notas[i]}");
+            Console.WriteLine($"{i + 1}. {productos[i],-8} ${precios[i]:F2}");
+            total += precios[i]; // sumamos el precio de este producto al total
         }
 
-        // Mostramos cuántos elementos tiene
-        Console.WriteLine($"\nTotal de elementos: {notas.Length}");
-
-        // Accedemos a uno específico
-        Console.WriteLine($"Primera nota: {notas[0]}");
-        Console.WriteLine($"Ultima nota:  {notas[notas.Length - 1]}");
+        //Console.WriteLine($"\nTotal a pagar: ${total:F2}");
+        
     }
 }
+
